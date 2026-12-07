@@ -69,6 +69,37 @@ class AboutScreen extends StatelessWidget {
           ),
 
           _Section(
+            title: 'Share the app',
+            child: Center(
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.black12),
+                    ),
+                    // Made by promo/qr/make_qr.py; opens AppInfo.webAppUrl.
+                    child: Image.asset(
+                      'assets/branding/qr_web_app.png',
+                      width: 180,
+                      height: 180,
+                      semanticLabel: 'QR code for ${AppInfo.webAppUrl}',
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Scan to open the web app on another phone or computer.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          _Section(
             title: 'Developer',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
